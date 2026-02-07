@@ -1,0 +1,171 @@
+/* ===== UNIVERSAL SETTINGS ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fbc2eb;
+  font-family: 'Poppins', sans-serif;
+  /* BODY FONT */
+}
+
+/* ===== HEADINGS ===== */
+h1,
+h2 {
+  font-family: 'Playfair Display', serif;
+  /* HEADINGS FONT */
+  letter-spacing: 0.5px;
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+  line-height: 1.4;
+}
+
+/* CARD */
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  height: 90vh;
+  background: white;
+  border-radius: 2rem;
+  padding: 1.5rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #ffb6c1 transparent;
+  transition: background 1.2s ease;
+}
+
+/* SCREENS */
+.screen {
+  height: 100%;
+  display: none;
+  flex-direction: column;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* IMAGES */
+.hero {
+  width: 100%;
+  border-radius: 1rem;
+  margin-bottom: 0.6rem;
+}
+
+/* ===== BUTTONS ===== */
+.buttons {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+  /* center Yes & No */
+  gap: 1rem;
+}
+
+.btn {
+  padding: 0.8rem 1.5rem;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+}
+
+/* YES BUTTON */
+.yes {
+  background: #ff69b4;
+  color: white;
+  transition: transform 0.2s ease;
+}
+
+/* NO BUTTON - playful & faster */
+.no {
+  background: #eee;
+  color: #ff69b4;
+  position: relative;
+  transition: transform 0.15s ease;
+  /* faster movement */
+}
+
+/* YES LAYOUT */
+.yes-top {
+  flex: 1;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: 0.5rem;
+}
+
+.yes-top .hero {
+  max-height: 55vh;
+  object-fit: cover;
+}
+
+/* CALENDAR */
+.calendar {
+  display: flex;
+  gap: 0.7rem;
+  overflow-x: auto;
+  padding: 0.5rem;
+}
+
+.day {
+  min-width: 90px;
+  background: #ffe4e1;
+  padding: 0.6rem 0.7rem;
+  border-radius: 1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.day.active {
+  transform: scale(1.1);
+  box-shadow: 0 0 18px hotpink;
+  border: 2px solid hotpink;
+}
+
+/* HEARTS / EMOJIS */
+.hearts div,
+.hearts-week div {
+  position: fixed;
+  bottom: 0;
+  pointer-events: none;
+  animation: floatHalf 6s linear forwards;
+}
+
+@keyframes floatHalf {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  50% {
+    transform: translateY(-50vh);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-50vh);
+    opacity: 0;
+  }
+}
+
+/* Custom Scrollbar for Webkit */
+.card::-webkit-scrollbar {
+  width: 8px;
+}
+
+.card::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.card::-webkit-scrollbar-thumb {
+  background-color: #ffb6c1;
+  border-radius: 20px;
+  border: 2px solid white;
+}
